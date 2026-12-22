@@ -1,0 +1,6473 @@
+{
+ "info": {
+  "name": "Nexgile FactoryIQ API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Run 'Login' first; it stores the JWT in {{token}}. Seed password for every user: Password@123"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8080/api"
+  },
+  {
+   "key": "token",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Auth",
+   "item": [
+    {
+     "name": "Login",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/login",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "login"
+       ]
+      },
+      "description": "Saves the JWT into {{token}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Password@123\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data;",
+         "if (d && d.token) pm.collectionVariables.set('token', d.token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register customer user",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/register",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "register"
+       ]
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fullName\": \"New User\",\n  \"username\": \"new.user\",\n  \"email\": \"new.user@example.com\",\n  \"password\": \"Password@123\",\n  \"customerCode\": \"AERO\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    },
+    {
+     "name": "Me",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/auth/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "me"
+       ]
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dashboards & analytics",
+   "item": [
+    {
+     "name": "Dashboard",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/dashboard",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "dashboard"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Production overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/production/overview",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "production",
+        "overview"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Quality overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/quality/overview",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "quality",
+        "overview"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "SPC",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/quality/spc?characteristic=Solder%20paste%20height",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "quality",
+        "spc"
+       ],
+       "query": [
+        {
+         "key": "characteristic",
+         "value": "Solder%20paste%20height"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Supply overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/supply/overview",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "supply",
+        "overview"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "After-sales overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/aftersales/overview",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "aftersales",
+        "overview"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Executive analytics",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/analytics/executive",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "analytics",
+        "executive"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Predictive insights",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/analytics/insights",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "analytics",
+        "insights"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Global search",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/search?q=aero",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "search"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "aero"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Integrations",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/integrations",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "integrations"
+       ]
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Workflows",
+   "item": [
+    {
+     "name": "Advance RMA",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/rma/1/advance",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "rma",
+        "1",
+        "advance"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Decide approval",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/approvals/1/decide",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "approvals",
+        "1",
+        "decide"
+       ]
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"decision\": \"APPROVED\",\n  \"note\": \"OK\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Request repair quote",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/repairs/1/request-quote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "repairs",
+        "1",
+        "request-quote"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Document bundle (ZIP)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/documents/bundle?scope=PROJECT_EVIDENCE",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "documents",
+        "bundle"
+       ],
+       "query": [
+        {
+         "key": "scope",
+         "value": "PROJECT_EVIDENCE"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Request document approval",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/documents/1/request-approval",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "documents",
+        "1",
+        "request-approval"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Baseline document",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/documents/1/baseline",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "documents",
+        "1",
+        "baseline"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Unread count",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/unread-count",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "unread-count"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Mark all read",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/read-all",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "read-all"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Run risk scan",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/scan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "scan"
+       ]
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reports",
+   "item": [
+    {
+     "name": "Resources",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/resources",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "resources"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Data",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/data?resource=ncr",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "data"
+       ],
+       "query": [
+        {
+         "key": "resource",
+         "value": "ncr"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Export CSV",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/export?resource=ncr",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "export"
+       ],
+       "query": [
+        {
+         "key": "resource",
+         "value": "ncr"
+        }
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Saved reports",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/saved",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "saved"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Save report",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/reports/saved",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "saved"
+       ]
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Open NCRs\",\n  \"resource\": \"ncr\",\n  \"filtersJson\": \"{\\\"status\\\":\\\"OPEN\\\"}\",\n  \"scheduleType\": \"NONE\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Share report",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/saved/1/share",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "saved",
+        "1",
+        "share"
+       ]
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Shared report (public)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/reports/shared/TOKEN",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports",
+        "shared",
+        "TOKEN"
+       ]
+      },
+      "description": "",
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Generic CRUD resources",
+   "item": [
+    {
+     "name": "programs",
+     "item": [
+      {
+       "name": "List programs",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/programs?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "programs"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get programs",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/programs/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "programs",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create programs",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/programs",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "programs"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update programs",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/programs/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "programs",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete programs",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/programs/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "programs",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "projects",
+     "item": [
+      {
+       "name": "List projects",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/projects?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "projects"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get projects",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/projects/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "projects",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create projects",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/projects",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "projects"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update projects",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/projects/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "projects",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete projects",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/projects/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "projects",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "milestones",
+     "item": [
+      {
+       "name": "List milestones",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/milestones?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "milestones"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get milestones",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/milestones/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "milestones",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create milestones",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/milestones",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "milestones"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update milestones",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/milestones/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "milestones",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete milestones",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/milestones/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "milestones",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "work-orders",
+     "item": [
+      {
+       "name": "List work-orders",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/work-orders?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "work-orders"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get work-orders",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/work-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "work-orders",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create work-orders",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/work-orders",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "work-orders"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update work-orders",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/work-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "work-orders",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete work-orders",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/work-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "work-orders",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "operations",
+     "item": [
+      {
+       "name": "List operations",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/operations?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "operations"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get operations",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/operations/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "operations",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create operations",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/operations",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "operations"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update operations",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/operations/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "operations",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete operations",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/operations/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "operations",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "stage-gates",
+     "item": [
+      {
+       "name": "List stage-gates",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/stage-gates?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "stage-gates"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get stage-gates",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/stage-gates/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "stage-gates",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create stage-gates",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/stage-gates",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "stage-gates"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update stage-gates",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/stage-gates/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "stage-gates",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete stage-gates",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/stage-gates/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "stage-gates",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "boms",
+     "item": [
+      {
+       "name": "List boms",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/boms?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "boms"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get boms",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/boms/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "boms",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create boms",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/boms",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "boms"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update boms",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/boms/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "boms",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete boms",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/boms/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "boms",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "bom-items",
+     "item": [
+      {
+       "name": "List bom-items",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/bom-items?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "bom-items"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get bom-items",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/bom-items/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "bom-items",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create bom-items",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/bom-items",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "bom-items"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update bom-items",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/bom-items/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "bom-items",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete bom-items",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/bom-items/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "bom-items",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "ecos",
+     "item": [
+      {
+       "name": "List ecos",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/ecos?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ecos"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get ecos",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/ecos/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ecos",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create ecos",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/ecos",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ecos"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update ecos",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/ecos/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ecos",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete ecos",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/ecos/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ecos",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "test-results",
+     "item": [
+      {
+       "name": "List test-results",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/test-results?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "test-results"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get test-results",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/test-results/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "test-results",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create test-results",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/test-results",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "test-results"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update test-results",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/test-results/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "test-results",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete test-results",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/test-results/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "test-results",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "status-history",
+     "item": [
+      {
+       "name": "List status-history",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/status-history?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "status-history"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get status-history",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/status-history/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "status-history",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create status-history",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/status-history",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "status-history"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update status-history",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/status-history/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "status-history",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete status-history",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/status-history/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "status-history",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "production-records",
+     "item": [
+      {
+       "name": "List production-records",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/production-records?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-records"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get production-records",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/production-records/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-records",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create production-records",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/production-records",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-records"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update production-records",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/production-records/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-records",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete production-records",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/production-records/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-records",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "production-lines",
+     "item": [
+      {
+       "name": "List production-lines",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/production-lines?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-lines"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get production-lines",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/production-lines/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-lines",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create production-lines",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/production-lines",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-lines"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update production-lines",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/production-lines/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-lines",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete production-lines",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/production-lines/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "production-lines",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "inspections",
+     "item": [
+      {
+       "name": "List inspections",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/inspections?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inspections"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get inspections",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/inspections/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inspections",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create inspections",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/inspections",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inspections"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update inspections",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/inspections/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inspections",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete inspections",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/inspections/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inspections",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "site-transfers",
+     "item": [
+      {
+       "name": "List site-transfers",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/site-transfers?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "site-transfers"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get site-transfers",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/site-transfers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "site-transfers",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create site-transfers",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/site-transfers",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "site-transfers"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update site-transfers",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/site-transfers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "site-transfers",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete site-transfers",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/site-transfers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "site-transfers",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "ncr",
+     "item": [
+      {
+       "name": "List ncr",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/ncr?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ncr"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get ncr",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/ncr/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ncr",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create ncr",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/ncr",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ncr"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update ncr",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/ncr/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ncr",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete ncr",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/ncr/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "ncr",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "capa",
+     "item": [
+      {
+       "name": "List capa",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/capa?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "capa"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get capa",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/capa/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "capa",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create capa",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/capa",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "capa"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update capa",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/capa/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "capa",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete capa",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/capa/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "capa",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "eight-d",
+     "item": [
+      {
+       "name": "List eight-d",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/eight-d?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eight-d"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get eight-d",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/eight-d/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eight-d",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create eight-d",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/eight-d",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eight-d"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update eight-d",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/eight-d/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eight-d",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete eight-d",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/eight-d/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eight-d",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "certifications",
+     "item": [
+      {
+       "name": "List certifications",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/certifications?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "certifications"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get certifications",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/certifications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "certifications",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create certifications",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/certifications",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "certifications"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update certifications",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/certifications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "certifications",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete certifications",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/certifications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "certifications",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "audits",
+     "item": [
+      {
+       "name": "List audits",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/audits?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audits"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get audits",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/audits/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audits",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create audits",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/audits",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audits"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update audits",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/audits/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audits",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete audits",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/audits/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audits",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "audit-findings",
+     "item": [
+      {
+       "name": "List audit-findings",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/audit-findings?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audit-findings"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get audit-findings",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/audit-findings/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audit-findings",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create audit-findings",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/audit-findings",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audit-findings"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update audit-findings",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/audit-findings/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audit-findings",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete audit-findings",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/audit-findings/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "audit-findings",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "calibrations",
+     "item": [
+      {
+       "name": "List calibrations",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/calibrations?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "calibrations"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get calibrations",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/calibrations/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "calibrations",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create calibrations",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/calibrations",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "calibrations"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update calibrations",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/calibrations/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "calibrations",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete calibrations",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/calibrations/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "calibrations",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "spc-measurements",
+     "item": [
+      {
+       "name": "List spc-measurements",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spc-measurements?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spc-measurements"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get spc-measurements",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spc-measurements/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spc-measurements",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create spc-measurements",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/spc-measurements",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spc-measurements"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update spc-measurements",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/spc-measurements/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spc-measurements",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete spc-measurements",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spc-measurements/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spc-measurements",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "suppliers",
+     "item": [
+      {
+       "name": "List suppliers",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/suppliers?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "suppliers"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get suppliers",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/suppliers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "suppliers",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create suppliers",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/suppliers",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "suppliers"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update suppliers",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/suppliers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "suppliers",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete suppliers",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/suppliers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "suppliers",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "purchase-orders",
+     "item": [
+      {
+       "name": "List purchase-orders",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/purchase-orders?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "purchase-orders"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get purchase-orders",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/purchase-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "purchase-orders",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create purchase-orders",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/purchase-orders",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "purchase-orders"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update purchase-orders",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/purchase-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "purchase-orders",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete purchase-orders",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/purchase-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "purchase-orders",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "inventory",
+     "item": [
+      {
+       "name": "List inventory",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/inventory?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inventory"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get inventory",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/inventory/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inventory",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create inventory",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/inventory",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inventory"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update inventory",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/inventory/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inventory",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete inventory",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/inventory/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "inventory",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "shipments",
+     "item": [
+      {
+       "name": "List shipments",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/shipments?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipments"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get shipments",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/shipments/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipments",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create shipments",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/shipments",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipments"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update shipments",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/shipments/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipments",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete shipments",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/shipments/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipments",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "shipment-events",
+     "item": [
+      {
+       "name": "List shipment-events",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/shipment-events?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipment-events"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get shipment-events",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/shipment-events/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipment-events",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create shipment-events",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/shipment-events",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipment-events"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update shipment-events",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/shipment-events/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipment-events",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete shipment-events",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/shipment-events/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "shipment-events",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "forecasts",
+     "item": [
+      {
+       "name": "List forecasts",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/forecasts?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "forecasts"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get forecasts",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/forecasts/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "forecasts",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create forecasts",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/forecasts",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "forecasts"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update forecasts",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/forecasts/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "forecasts",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete forecasts",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/forecasts/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "forecasts",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "rma",
+     "item": [
+      {
+       "name": "List rma",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/rma?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "rma"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get rma",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/rma/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "rma",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create rma",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/rma",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "rma"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update rma",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/rma/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "rma",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete rma",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/rma/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "rma",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "repairs",
+     "item": [
+      {
+       "name": "List repairs",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/repairs?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "repairs"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get repairs",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/repairs/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "repairs",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create repairs",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/repairs",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "repairs"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update repairs",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/repairs/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "repairs",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete repairs",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/repairs/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "repairs",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "warranty",
+     "item": [
+      {
+       "name": "List warranty",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/warranty?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "warranty"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get warranty",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/warranty/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "warranty",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create warranty",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/warranty",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "warranty"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update warranty",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/warranty/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "warranty",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete warranty",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/warranty/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "warranty",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "spare-parts",
+     "item": [
+      {
+       "name": "List spare-parts",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spare-parts?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-parts"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get spare-parts",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spare-parts/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-parts",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create spare-parts",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/spare-parts",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-parts"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update spare-parts",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/spare-parts/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-parts",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete spare-parts",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spare-parts/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-parts",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "spare-part-orders",
+     "item": [
+      {
+       "name": "List spare-part-orders",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spare-part-orders?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-part-orders"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get spare-part-orders",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spare-part-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-part-orders",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create spare-part-orders",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/spare-part-orders",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-part-orders"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update spare-part-orders",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/spare-part-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-part-orders",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete spare-part-orders",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/spare-part-orders/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "spare-part-orders",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "eol-notices",
+     "item": [
+      {
+       "name": "List eol-notices",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/eol-notices?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eol-notices"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get eol-notices",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/eol-notices/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eol-notices",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create eol-notices",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/eol-notices",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eol-notices"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update eol-notices",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/eol-notices/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eol-notices",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete eol-notices",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/eol-notices/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "eol-notices",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "approvals",
+     "item": [
+      {
+       "name": "List approvals",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/approvals?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "approvals"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get approvals",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/approvals/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "approvals",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create approvals",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/approvals",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "approvals"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update approvals",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/approvals/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "approvals",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete approvals",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/approvals/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "approvals",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "revisions",
+     "item": [
+      {
+       "name": "List revisions",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/revisions?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "revisions"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get revisions",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/revisions/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "revisions",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create revisions",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/revisions",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "revisions"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update revisions",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/revisions/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "revisions",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete revisions",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/revisions/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "revisions",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "documents",
+     "item": [
+      {
+       "name": "List documents",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/documents?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "documents"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get documents",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/documents/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "documents",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create documents",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/documents",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "documents"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update documents",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/documents/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "documents",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete documents",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/documents/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "documents",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "communications",
+     "item": [
+      {
+       "name": "List communications",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/communications?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "communications"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get communications",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/communications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "communications",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create communications",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/communications",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "communications"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update communications",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/communications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "communications",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete communications",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/communications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "communications",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "comm-messages",
+     "item": [
+      {
+       "name": "List comm-messages",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/comm-messages?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "comm-messages"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get comm-messages",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/comm-messages/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "comm-messages",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create comm-messages",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/comm-messages",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "comm-messages"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update comm-messages",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/comm-messages/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "comm-messages",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete comm-messages",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/comm-messages/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "comm-messages",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "knowledge",
+     "item": [
+      {
+       "name": "List knowledge",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/knowledge?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "knowledge"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get knowledge",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/knowledge/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "knowledge",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create knowledge",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/knowledge",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "knowledge"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update knowledge",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/knowledge/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "knowledge",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete knowledge",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/knowledge/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "knowledge",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "customers",
+     "item": [
+      {
+       "name": "List customers",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/customers?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "customers"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get customers",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/customers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "customers",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create customers",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/customers",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "customers"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update customers",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/customers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "customers",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete customers",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/customers/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "customers",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "sites",
+     "item": [
+      {
+       "name": "List sites",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/sites?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "sites"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get sites",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/sites/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "sites",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create sites",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/sites",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "sites"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update sites",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/sites/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "sites",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete sites",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/sites/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "sites",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "users",
+     "item": [
+      {
+       "name": "List users",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/users?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "users"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get users",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/users/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "users",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create users",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/users",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "users"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update users",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/users/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "users",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete users",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/users/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "users",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    },
+    {
+     "name": "notifications",
+     "item": [
+      {
+       "name": "List notifications",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/notifications?page=0&size=10&sort=id,desc&q=",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "notifications"
+         ],
+         "query": [
+          {
+           "key": "page",
+           "value": "0"
+          },
+          {
+           "key": "size",
+           "value": "10"
+          },
+          {
+           "key": "sort",
+           "value": "id,desc"
+          },
+          {
+           "key": "q",
+           "value": ""
+          }
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Get notifications",
+       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/notifications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "notifications",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      },
+      {
+       "name": "Create notifications",
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/notifications",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "notifications"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"fields of the entity - see docs/API_DOCUMENTATION.md\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Update notifications",
+       "request": {
+        "method": "PUT",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "url": {
+         "raw": "{{baseUrl}}/notifications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "notifications",
+          "1"
+         ]
+        },
+        "description": "",
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"...\": \"changed fields\"\n}"
+        }
+       }
+      },
+      {
+       "name": "Delete notifications",
+       "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+         "raw": "{{baseUrl}}/notifications/1",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "notifications",
+          "1"
+         ]
+        },
+        "description": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
